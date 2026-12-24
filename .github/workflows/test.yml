@@ -26,6 +26,11 @@ jobs:
           required-ros-distro: jazzy
 
       - name: Run test.bash
+        shell: bash
         run: |
+          ls -la /opt/ros || true
+          if [ -f "/opt/ros/${ROS_DISTRO}/setup.bash" ]; then
+            source "/opt/ros/${ROS_DISTRO}/setup.bash"
+          fi
           chmod +x src/password_checker/test.bash
           ./src/password_checker/test.bash
