@@ -12,6 +12,8 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-24.04
+    container:
+      image: osrf/ros:jazzy-desktop
     env:
       ROS_DISTRO: jazzy
     steps:
@@ -20,16 +22,10 @@ jobs:
         with:
           path: src/password_checker
 
-      - name: Setup ROS 2
-        uses: ros-tooling/setup-ros@v0.7
-        with:
-          required-ros-distro: jazzy
-          install-ros-dependencies: true
-
       - name: Run test.bash
         shell: bash
         run: |
           set -e
-          source /opt/ros/${ROS_DISTRO}/setup.bash
+          source /opt/ros/jazzy/setup.bash
           chmod +x src/password_checker/test.bash
           ./src/password_checker/test.bash
