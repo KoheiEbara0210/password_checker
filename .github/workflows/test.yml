@@ -24,13 +24,12 @@ jobs:
         uses: ros-tooling/setup-ros@v0.7
         with:
           required-ros-distro: jazzy
+          install-ros-dependencies: true
 
       - name: Run test.bash
         shell: bash
         run: |
-          ls -la /opt/ros || true
-          if [ -f "/opt/ros/${ROS_DISTRO}/setup.bash" ]; then
-            source "/opt/ros/${ROS_DISTRO}/setup.bash"
-          fi
+          set -e
+          source /opt/ros/${ROS_DISTRO}/setup.bash
           chmod +x src/password_checker/test.bash
           ./src/password_checker/test.bash
